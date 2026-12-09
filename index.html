@@ -28,9 +28,13 @@
     </style>
   </head>
   <body>
+            <!-- --- copied toast --- -->
+         <p class="toast-p hide">Copied to the Clipboard!</p>
+
+         <!-- --- header --- -->
     <header>
       <nav class="top-nav">
-      <button type="button" class="logo-btn"></button>
+      <button type="button" class="logo-btn top-logo"></button>
         <ul class="top-ul">
           <a href="#"><li>Features</li></a>
           <a href="#"><li>Pricing</li></a>
@@ -39,10 +43,27 @@
       </nav>
 
       <div class="nav-btns">
-        <button type="button" class="text-btn">Login</button>
-        <button type="button" class="small-btn">Sign Up</button>
+        <button type="button" class="text-btn" id="login-btn">Login</button>
+        <button type="button" class="small-btn" id="sign-up-btn">Sign Up</button>
+        <button type="button" class="hamburger-icon"><div class="line"></div><div class="line"></div><div class="line"></div></div></button>
       </div>
+
+
+    <!-- --- hamburger panel --- -->
+
+<div class="hamburger-panel hide">
+  <ul class="hamburger-ul">
+    <a href="#"><li>Features</li></a>
+    <a href="#"><li>Pricing</li></a>
+    <a href="#"><li>Resources</li></a>
+    <div class="login-signup">
+      <a href="#"><li>Login</li></a>
+       <button type="button" class="small-btn main-btn">Sign Up</button>
+    </div>
+  </ul>
+</div>
     </header>
+
 
  
       <!-- --- hero --- -->
@@ -54,10 +75,12 @@
             Build your brand’s recognition and get detailed insights on how your
             links are performing.
           </p>
-          <button type="button" class="small-btn main-btn">Get Started</button>
+          <button type="button" class="small-btn main-btn" id="cta-btn">Get Started</button>
         </div>
 
         <div class="hero-img"></div>
+
+        
       </section>
 
       <main>
@@ -66,25 +89,27 @@
       <!-- --- advanced stats --- -->
       <section class="section-cards">
 
+
+
               <!-- --- shorten field --- -->
-      <section class="section-field">
+      <form class="section-field">
     <div class="input-small">
         <input type="text" placeholder="Shorten a link here..." />
         <small class="hide">Please add a link</small></div>
-        <button type="button" class="small-btn main-btn square-btn">Shorten It!</button>
-      </section>
+        <button type="submit" class="small-btn main-btn square-btn">Shorten It!</button>
+    </form>
 
 
       <!-- --- results --- -->
-              <div class="url-container">
+              <div class="url-container hide">
                 <!-- --- item 1 --- -->
-          <div class="url-item hide">
+          <!-- <div class="url-item">
             <p class="url-before">https://www.frontendmentor.io</p>
             <div class="after-btn">
             <p class="url-after">https://rel.ink/k4lKyk</p>
             <button type="button" class="small-btn main-btn square-btn small-square-btn">Copy</button>
             </div>
-          </div>
+          </div> -->
 
         </div>
 
@@ -140,11 +165,11 @@
 
       <!-- --- footer --- -->
       <footer>
-        <button type="button" class="logo-btn footer-logo-btn"></button>
+        <button type="button" class="logo-btn footer-logo-btn" aria-label="Scroll to top"></button>
         <div class="footer-nav-wrapper">
           <!-- --- item 1 --- -->
           <div class="footer-nav-items">
-            <p class="footer-nav-title">Features</p>
+            <p class="footer-nav-title" id="first-title">Features</p>
             <ul class="footer-ul">
               <a href="#"><li>Link Shortening</li></a>
               <a href="#"><li>Branded Links</li></a>
@@ -190,5 +215,6 @@
       <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
       Coded by KA.
     </div>
+<script src="main.js"></script>
   </body>
 </html>
