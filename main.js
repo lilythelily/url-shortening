@@ -59,7 +59,7 @@ function hideError() {
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const previousUrl = input.value.trim();
-  if (!previousUrl || previousUrl == "") {
+  if (previousUrl == "") {
     error();
     return;
   } else {
