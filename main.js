@@ -45,13 +45,13 @@ function toggleHide(item) {
 }
 
 function error() {
-  toggleHide(errorMsg);
+  show(errorMsg);
   input.classList.add("red");
   input.classList.add("error-placeholder");
 }
 
 function hideError() {
-  toggleHide(errorMsg);
+  hide(errorMsg);
   input.classList.remove("red");
   input.classList.remove("error-placeholder");
 }
