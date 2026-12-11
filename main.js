@@ -8,7 +8,6 @@ const copyBtns = document.querySelectorAll(".small-square-btn");
 const toast = document.querySelector(".toast-p");
 
 // --- shorten url ---
-
 async function shortenUrl(longUrl) {
   const apiUrl = `https://is.gd/create.php?format=json&url=${encodeURIComponent(
     longUrl.trim()
@@ -25,6 +24,8 @@ async function shortenUrl(longUrl) {
     }
     return data.shorturl;
   } catch (error) {
+    show(errorMsg);
+    errorMsg.textContent = "Please enter a valid link to shorten";
     console.error("Failed to shorten URL:", error.message);
     throw error;
   }
@@ -56,9 +57,29 @@ function hideError() {
   input.classList.remove("error-placeholder");
 }
 
+function renderResult(previousUrl, shortUrl, container = resultContainer) {
+  const resultCard = document.createElement("div");
+  resultCard.innerHTML = `
+              <div class="url-item">
+                  <p class="url-before"></p>
+                  <div class="after-btn">
+                  <p class="url-after"></p>
+                  <button type="button" class="small-btn main-btn square-btn small-square-btn">Copy</button>
+                  </div>
+                </div>
+          `;
+
+  resultCard.querySelector(".url-before").textContent = previousUrl;
+  resultCard.querySelector(".url-after").textContent = shortUrl;
+  container.append(resultCard);
+}
+
+// --- form submit ---
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const previousUrl = input.value.trim();
+
   if (previousUrl == "") {
     error();
     return;
@@ -66,57 +87,46 @@ form.addEventListener("submit", async (e) => {
     hideError();
   }
 
-  show(resultContainer);
-  const resultCard = document.createElement("div");
-
   try {
     const shortUrl = await shortenUrl(previousUrl);
-    resultCard.innerHTML = `
-            <div class="url-item">
-                <p class="url-before">${previousUrl}</p>
-                <div class="after-btn">
-                <p class="url-after">${shortUrl}</p>
-                <button type="button" class="small-btn main-btn square-btn small-square-btn">Copy</button>
-                </div>
-              </div>
-        `;
-    resultContainer.append(resultCard);
+    show(resultContainer);
+    renderResult(previousUrl, shortUrl, resultContainer);
     input.value = "";
-
-    // --- copy to clipboard ---
-
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        console.log("copied");
-      } catch (error) {
-        console.error("failed to copy", error);
-      }
-    }
-
-    resultContainer.addEventListener("click", (e) => {
-      if (e.target && e.target.classList.contains("small-square-btn")) {
-        const targetText = e.target.previousElementSibling.textContent;
-        copyText(targetText);
-        show(toast);
-        setTimeout(() => {
-          hide(toast);
-        }, 2000);
-      }
-    });
-
-    //   ---store data in local storage---
 
     const urlSet = { previousUrl, shortUrl };
     const parsedResults = JSON.parse(localStorage.getItem("urlResults"));
     const storedResults = Array.isArray(parsedResults) ? parsedResults : [];
-
     storedResults.push(urlSet);
     localStorage.setItem("urlResults", JSON.stringify(storedResults));
   } catch (error) {
     console.error("Failed:", error.message);
-    return;
   }
+});
+
+// --- copy to clipboard ---
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (error) {
+    console.error("failed to copy", error);
+  }
+}
+
+let toastTimeoutId;
+
+resultContainer.addEventListener("click", (e) => {
+  const copyBtn = e.target.closest(".small-square-btn");
+  if (!copyBtn) return;
+
+  const targetText = copyBtn.previousElementSibling;
+  if (!targetText) return;
+
+  copyText(targetText.textContent);
+  show(toast);
+  toastTimeoutId = setTimeout(() => {
+    hide(toast);
+  }, 2000);
 });
 
 // --- Display stored results after refresh ---
@@ -128,41 +138,8 @@ window.addEventListener("load", () => {
   if (storedResults.length > 0) {
     show(resultContainer);
     storedResults.forEach(({ previousUrl, shortUrl }) => {
-      const resultCard = document.createElement("div");
-      resultCard.innerHTML = `
-                  <div class="url-item">
-                      <p class="url-before">${previousUrl}</p>
-                      <div class="after-btn">
-                      <p class="url-after">${shortUrl}</p>
-                      <button type="button" class="small-btn main-btn square-btn small-square-btn">Copy</button>
-                      </div>
-                    </div>
-              `;
-      resultContainer.append(resultCard);
-
-      // --- copy to clipboard ---
-
-      async function copyText(text) {
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch (error) {
-          console.error("failed to copy", error);
-        }
-      }
-
-      resultContainer.addEventListener("click", (e) => {
-        if (e.target && e.target.classList.contains("small-square-btn")) {
-          const targetText = e.target.previousElementSibling.textContent;
-          copyText(targetText);
-          show(toast);
-          setTimeout(() => {
-            hide(toast);
-          }, 2000);
-        }
-      });
+      renderResult(previousUrl, shortUrl, resultContainer);
     });
-  } else {
-    console.error("error");
   }
 });
 
@@ -172,7 +149,7 @@ const hamburgerIcon = document.querySelector(".hamburger-icon");
 const hamburgerPanel = document.querySelector(".hamburger-panel");
 
 document.addEventListener("click", (e) => {
-  if (e.target == hamburgerIcon) {
+  if (e.target === hamburgerIcon) {
     show(hamburgerPanel);
   } else {
     hide(hamburgerPanel);
@@ -182,9 +159,10 @@ document.addEventListener("click", (e) => {
 // --- scroll to top ---
 
 const footerLogo = document.querySelector(".footer-logo-btn");
+const topLogo = document.querySelector(".top-logo");
 
-footerLogo.addEventListener("click", (e) => {
-  if (e.target == footerLogo) {
+document.addEventListener("click", (e) => {
+  if (e.target === footerLogo || e.target === topLogo) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 });

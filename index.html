@@ -28,13 +28,15 @@
     </style>
   </head>
   <body>
+
             <!-- --- copied toast --- -->
-         <p class="toast-p hide">Copied to the Clipboard!</p>
+         <p class="toast-p hide" role="status">Copied to the Clipboard!</p>
 
          <!-- --- header --- -->
     <header>
+      <div class="container-wrapper">
       <nav class="top-nav">
-      <button type="button" class="logo-btn top-logo"></button>
+      <button type="button" class="logo-btn top-logo" aria-label="Scroll to top"></button>
         <ul class="top-ul">
           <a href="#"><li>Features</li></a>
           <a href="#"><li>Pricing</li></a>
@@ -45,13 +47,13 @@
       <div class="nav-btns">
         <button type="button" class="text-btn" id="login-btn">Login</button>
         <button type="button" class="small-btn" id="sign-up-btn">Sign Up</button>
-        <button type="button" class="hamburger-icon"><div class="line"></div><div class="line"></div><div class="line"></div></div></button>
-      </div>
+        <button type="button" class="hamburger-icon" aria-label="Open menu"><div class="line"></div><div class="line"></div><div class="line"></div></div></button>
+
 
 
     <!-- --- hamburger panel --- -->
 
-<div class="hamburger-panel hide">
+<div class="hamburger-panel hide" aria-expanded="false">
   <ul class="hamburger-ul">
     <a href="#"><li>Features</li></a>
     <a href="#"><li>Pricing</li></a>
@@ -62,6 +64,7 @@
     </div>
   </ul>
 </div>
+</div>
     </header>
 
 
@@ -69,6 +72,7 @@
       <!-- --- hero --- -->
 
       <section class="section-hero">
+
         <div class="hero-text">
           <h1>More than just shorter links</h1>
           <p class="hero-p">
@@ -79,11 +83,10 @@
         </div>
 
         <div class="hero-img"></div>
-
         
       </section>
 
-      <main>
+      <!-- <main> -->
         
 
       <!-- --- advanced stats --- -->
@@ -92,9 +95,9 @@
 
 
               <!-- --- shorten field --- -->
-      <form class="section-field">
+      <form class="section-field" novalidate>
     <div class="input-small">
-        <input type="text" placeholder="Shorten a link here..." />
+        <input type="url" placeholder="Shorten a link here..." aria-label="Shorten a link here"/>
         <small class="hide">Please add a link</small></div>
         <button type="submit" class="small-btn main-btn square-btn">Shorten It!</button>
     </form>
@@ -102,14 +105,6 @@
 
       <!-- --- results --- -->
               <div class="url-container hide">
-                <!-- --- item 1 --- -->
-          <!-- <div class="url-item">
-            <p class="url-before">https://www.frontendmentor.io</p>
-            <div class="after-btn">
-            <p class="url-after">https://rel.ink/k4lKyk</p>
-            <button type="button" class="small-btn main-btn square-btn small-square-btn">Copy</button>
-            </div>
-          </div> -->
 
         </div>
 
@@ -154,8 +149,6 @@
         </div>
       </section>
 
-          </main>
-
       <!-- --- boost section --- -->
 
       <section class="section-boost">
@@ -165,6 +158,7 @@
 
       <!-- --- footer --- -->
       <footer>
+        <div class="footer-container-wrapper">
         <button type="button" class="logo-btn footer-logo-btn" aria-label="Scroll to top"></button>
         <div class="footer-nav-wrapper">
           <!-- --- item 1 --- -->
@@ -201,11 +195,12 @@
           <!-- --- socials --- -->
 
           <div class="social-wrapper">
-            <button class="social-btn"></button>
-            <button class="social-btn social-twitter"></button>
-            <button class="social-btn social-pinterest"></button>
-            <button class="social-btn social-instagram"></button>
+        <button class="social-btn" aria-label="Facebook"></button>
+            <button class="social-btn social-twitter" aria-label="Twitter"></button>
+            <button class="social-btn social-pinterest" aria-label="Pinterest"></button>
+            <button class="social-btn social-instagram" aria-label="Instagram"></button>
           </div>
+        </div>
         </div>
       </footer>
 
@@ -214,7 +209,7 @@
       Challenge by
       <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
       Coded by KA.
-    </div>
+    </div></div>
 <script src="main.js"></script>
   </body>
 </html>
